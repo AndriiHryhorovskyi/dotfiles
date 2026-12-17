@@ -1,0 +1,88 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "update": "disable",
+  "share": "disabled",
+  "model": "zai-coding-plan/glm-5.3",
+  "agents": {
+    "title": {
+      "model": "opencode/big-pickle"
+    }
+  },
+  "formatter": false,
+  "websearch": {
+    "provider": "random"
+  },
+  "compaction": {
+    "background": false,
+  },
+  "snapshots": false,
+  "policies": [
+    { "action": "tool.use", "resource": "shell:git push *", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*.env", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*.env", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*.env", "effect": "deny" }
+  ],
+  "mcp": {
+    "servers": {
+      "context7": {
+        "type": "local",
+        "command": ["npx", "-y", "@upstash/context7-mcp@latest"],
+        "disabled": false
+      },
+      "gh_grep": {
+        "type": "remote",
+        "url": "https://mcp.grep.app",
+        "disabled": false
+      },
+      "playwright": {
+        "type": "local",
+        "command": [
+          "npx",
+          "@playwright/mcp@latest",
+          "--headless",
+          "--idle-timeout=300000"
+        ],
+        "disabled": true
+      },
+      "zai-web-search": {
+        "type": "remote",
+        "url": "https://api.z.ai/api/mcp/web_search_prime/mcp",
+        "headers": {
+          "Authorization": "{env:ZAI_API_KEY}"
+        },
+        "disabled": false
+      },
+      "zread": {
+        "type": "remote",
+        "url": "https://api.z.ai/api/mcp/zread/mcp",
+        "headers": {
+          "Authorization": "{env:ZAI_API_KEY}"
+        },
+        "disabled": false
+      },
+      "zai-web-reader": {
+        "type": "remote",
+        "url": "https://api.z.ai/api/mcp/web_reader/mcp",
+        "headers": {
+          "Authorization": "{env:ZAI_API_KEY}"
+        },
+        "disabled": false
+      },
+      "zai-vision": {
+        "type": "local",
+        "command": ["npx", "-y", "@z_ai/mcp-server"],
+        "environment": {
+          "Z_AI_API_KEY": "{env:ZAI_API_KEY}",
+          "Z_AI_MODE": "ZAI"
+        },
+        "disabled": true
+      },
+      "codegraph": {
+        "type": "local",
+        "command": ["codegraph", "serve", "--mcp"],
+        "disabled": false,
+        "codemode": false
+      }
+    }
+  }
+}

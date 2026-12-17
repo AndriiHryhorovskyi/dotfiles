@@ -1,0 +1,77 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": {
+    "name": "tokyonight",
+    "mode": "dark"
+  },
+  "animations": true,
+  "cursor": {
+    "style": "block"
+  },
+  "session": {
+    "sidebar": "auto",
+    "scrollbar": false,
+    "submit_scroll": "bottom",
+    "thinking": "hide",
+    "markdown": "rendered",
+    "grouping": "none",
+    "verbosity": "high",
+    "image_preview": false,
+    "new_location": "launch",
+    "permissions": "prompt"
+  },
+  "tabs": {
+    "mode": "off",
+    "layout": "vertical",
+    "indicators": "status"
+  },
+  "diffs": {
+    "view": "auto",
+    "wrap": "word",
+    "single": false
+  },
+  "attention": {
+    "notifications": true,
+    "sound": true,
+    "volume": 0.4
+  },
+  "terminal": {
+    "copy": "select"
+  },
+  "prompt": {
+    "editor": false,
+    "paste": "full",
+    "image_preview": false,
+    "hints": true
+  },
+  "mini": {
+    "thinking": "hide",
+    "tools": "show",
+    "shell_output": "show",
+    "turn_summary": "show",
+    "footer": "show",
+    "splash": "show"
+  },
+  "keybinds": {
+    "app.exit": "<leader>q",
+    "opencode.status": "none",
+    "session.compact": "none",
+    "command.palette.show": "<leader>c",
+    "session.find": "<leader>f",
+    "session.queued_prompts": "ctrl+q",
+    "session.message.previous": "<leader>[",
+    "session.message.next": "<leader>]",
+    "session.message.user.previous": "<leader>{",
+    "session.message.user.next": "<leader>}",
+    "agent.cycle": "tab",
+    "agent.cycle.reverse": "shift+tab",
+    "prompt.queue": "<leader>return",
+    "prompt.stash": "<leader>s",
+    "prompt.stash.list": "<leader>shift+s",
+    "input.submit": "ctrl+return",
+    "input.newline": "return",
+    "input.move.left": "left",
+    "input.move.right": "right",
+    "terminal.toggle": "none"
+  }
+}
