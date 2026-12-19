@@ -105,7 +105,7 @@ mode "$mouse_control" {
   # m - move mouse pointer
   bindcode 58 exec --no-startup-id warpd --hint --oneshot, mode "default"
   # c - move mouse pointer and left click
-  bindcode 54 exec --no-startup-id warpd --hint --click 1 --oneshot, mode "default"
+  bindcode 54 exec --no-startup-id warpd --hint2 --click 1 --oneshot -c ~/.config/warpd/hint2-grid_conf, mode "default"
   # s - mouse scroll
   bindcode 39 exec --no-startup-id warpd --normal -c ~/.config/warpd/scroll_conf, mode "default"
   # l - move cursor and scroll
@@ -516,7 +516,7 @@ bindcode $mod+73 --release exec discord --start-minimized
 # mod+F8
 bindcode $mod+74 --release exec slack
 # mod+F9
-bindcode $mod+75 --release exec mattermost-desktop
+# bindcode $mod+75 --release exec
 # mod+F10
 # bindcode $mod+76 --release exec 
 # mod+F11
